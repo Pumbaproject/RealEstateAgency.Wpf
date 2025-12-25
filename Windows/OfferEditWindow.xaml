@@ -1,0 +1,103 @@
+﻿<Window x:Class="RealEstateAgency.Wpf.Windows.OfferEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Предложение"
+        Height="680"
+        Width="760"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="Тип"/>
+            <ComboBox x:Name="CbType" Grid.Row="0" Grid.Column="1" Margin="8,0,0,8"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="Категория"/>
+            <ComboBox x:Name="CbCategory" Grid.Row="1" Grid.Column="1" Margin="8,0,0,8"
+                      SelectionChanged="CbCategory_SelectionChanged"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="Район *"/>
+            <TextBox x:Name="TxtDistrict" Grid.Row="2" Grid.Column="1" Margin="8,0,0,8"
+                     PreviewTextInput="TxtDistrict_PreviewTextInput"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="Адрес объекта *"/>
+            <TextBox x:Name="TxtAddress" Grid.Row="3" Grid.Column="1" Margin="8,0,0,8"/>
+
+            <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="Комнаты"/>
+            <TextBox x:Name="TxtRooms" Grid.Row="4" Grid.Column="1" Margin="8,0,0,8"
+                     PreviewTextInput="DigitsOnly_PreviewTextInput"/>
+
+            <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Text="Этаж"/>
+            <TextBox x:Name="TxtFloor" Grid.Row="5" Grid.Column="1" Margin="8,0,0,8" Width="90"
+                     PreviewTextInput="DigitsOnly_PreviewTextInput"/>
+
+            <Separator Grid.Row="6" Grid.ColumnSpan="2" Margin="0,10,0,10"/>
+
+            <TextBlock Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" Text="Площадь общая *"/>
+            <TextBox x:Name="TxtTotal" Grid.Row="7" Grid.Column="1" Margin="8,0,0,8"
+                     PreviewTextInput="Decimal_PreviewTextInput"/>
+
+            <TextBlock Grid.Row="8" Grid.Column="0" VerticalAlignment="Center" Text="Площадь жилая"/>
+            <TextBox x:Name="TxtLiving" Grid.Row="8" Grid.Column="1" Margin="8,0,0,8"
+                     PreviewTextInput="Decimal_PreviewTextInput"/>
+
+            <TextBlock Grid.Row="9" Grid.Column="0" VerticalAlignment="Center" Text="Площадь кухни"/>
+            <TextBox x:Name="TxtKitchen" Grid.Row="9" Grid.Column="1" Margin="8,0,0,8"
+                     PreviewTextInput="Decimal_PreviewTextInput"/>
+
+            <TextBlock Grid.Row="10" Grid.Column="0" VerticalAlignment="Center" Text="Опции"/>
+            <StackPanel Grid.Row="10" Grid.Column="1" Orientation="Horizontal" Margin="8,0,0,8">
+                <CheckBox x:Name="ChkLoggia" Content="Лоджия"/>
+                <CheckBox x:Name="ChkBalcony" Content="Балкон" Margin="16,0,0,0"/>
+            </StackPanel>
+
+            <TextBlock Grid.Row="11" Grid.Column="0" VerticalAlignment="Center" Text="Цена *"/>
+            <TextBox x:Name="TxtPrice" Grid.Row="11" Grid.Column="1" Margin="8,0,0,8"
+                     PreviewTextInput="Decimal_PreviewTextInput"/>
+
+            <TextBlock Grid.Row="12" Grid.Column="0" VerticalAlignment="Center" Text="Описание дома (необязательно)"/>
+            <TextBox x:Name="TxtDescription" Grid.Row="12" Grid.Column="1" Margin="8,0,0,8"
+                     Height="70" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"/>
+
+            <TextBlock Grid.Row="13" Grid.Column="0" VerticalAlignment="Center" Text="Условия аренды/продажи"/>
+            <TextBox x:Name="TxtConditions" Grid.Row="13" Grid.Column="1" Margin="8,0,0,8"
+                     Height="70" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"/>
+
+            <StackPanel Grid.Row="16" Grid.ColumnSpan="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="0,10,0,0">
+                <Button Width="100" Margin="0,0,8,0" Content="OK" IsDefault="True" Click="BtnOk_Click"/>
+                <Button Width="100" Content="Отмена" IsCancel="True"/>
+            </StackPanel>
+
+        </Grid>
+    </ScrollViewer>
+</Window>

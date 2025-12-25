@@ -1,0 +1,43 @@
+﻿<Window x:Class="RealEstateAgency.Wpf.Windows.MatchOffersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Подбор предложений"
+        Height="520"
+        Width="900"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <DockPanel Margin="12">
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock x:Name="TxtInfo" VerticalAlignment="Center" Opacity="0.8"/>
+        </StackPanel>
+
+        <DataGrid x:Name="OffersGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="*" />
+                <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="*" />
+                <DataGridTextColumn Header="Район" Binding="{Binding District}" Width="2*" />
+                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="3*" />
+                <DataGridTextColumn Header="Комнаты" Binding="{Binding Rooms}" Width="*" />
+                <DataGridTextColumn Header="Этаж" Binding="{Binding Floor}" Width="*" />
+                <DataGridTextColumn Header="Площадь" Binding="{Binding TotalArea}" Width="*" />
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,10,0,0">
+            <Button Width="180"
+                    Margin="0,0,8,0"
+                    Content="Оформить сделку"
+                    Click="BtnCreateDeal_Click"/>
+            <Button Width="100" Content="Закрыть" IsCancel="True"/>
+        </StackPanel>
+    </DockPanel>
+</Window>

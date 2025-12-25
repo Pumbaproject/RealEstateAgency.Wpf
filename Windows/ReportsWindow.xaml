@@ -1,0 +1,79 @@
+﻿<Window x:Class="RealEstateAgency.Wpf.Windows.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отчёты"
+        Height="650"
+        Width="900"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel Background="White">
+
+        <!-- верхняя панель -->
+        <Border DockPanel.Dock="Top" Background="White" Padding="12">
+            <DockPanel>
+                <TextBlock Text="📊 Отчёты"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           DockPanel.Dock="Left"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Width="160" Height="36" Margin="0,0,8,0"
+                            Content="🔄 Обновить"
+                            Click="BtnRefresh_Click"/>
+                    <Button Width="160" Height="36"
+                            Content="↩️ Закрыть"
+                            Click="BtnClose_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- периоды -->
+        <GroupBox DockPanel.Dock="Top"
+                  Header="Сравнение прибыли за два периода"
+                  Margin="12,0,12,12"
+                  Padding="12"
+                  Height="130">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="40"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Period A -->
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Период A:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <DatePicker x:Name="DtAFrom" Grid.Row="0" Grid.Column="1" SelectedDateChanged="AnyDateChanged"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="—" VerticalAlignment="Center" Margin="8,0"/>
+                <DatePicker x:Name="DtATo" Grid.Row="0" Grid.Column="3" SelectedDateChanged="AnyDateChanged"/>
+
+                <!-- Spacer -->
+                <TextBlock Grid.Row="0" Grid.Column="4"/>
+
+                <!-- Period B -->
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Период B:" VerticalAlignment="Center" Margin="0,8,8,0"/>
+                <DatePicker x:Name="DtBFrom" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" SelectedDateChanged="AnyDateChanged"/>
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="—" VerticalAlignment="Center" Margin="8,8,8,0"/>
+                <DatePicker x:Name="DtBTo" Grid.Row="1" Grid.Column="3" Margin="0,8,0,0" SelectedDateChanged="AnyDateChanged"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- текст отчёта -->
+        <TextBox x:Name="TxtReport"
+                 Margin="12,0,12,12"
+                 FontFamily="Consolas"
+                 FontSize="12"
+                 IsReadOnly="True"
+                 TextWrapping="NoWrap"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto"/>
+    </DockPanel>
+</Window>
